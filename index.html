@@ -9,238 +9,42 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: sans-serif;
         }
 
         body {
-            height: 100vh;
-            width: 100vw;
-            overflow: hidden; /* Locks the entire screen from scrolling */
-            background-color: #222;
-            color: #fff;
-        }
-
-        /* Utility class to hide inactive views */
-        .hidden {
-            display: none !important;
-        }
-
-        /* =========================================
-           VIEW 1: CENTERED GLOWING LOGIN BOX
-           ========================================= */
-        #login-view {
-            height: 100vh;
-            width: 100vw;
+            padding: 0 2%;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            background-color: grey;
         }
 
-        .login-box {
+        div {
             border: 1px solid #00fff2;
             text-align: center;
             padding: 40px;
             background-color: #fff;
-            color: #222;
-            box-shadow: 0 0 40px 15px #0ff;
-            width: 90%;
-            max-width: 400px;
+            /* Centered glow instead of pushed off to the bottom-right */
+            box-shadow: 0 0 40px 10px #0ff; 
         }
 
-        .login-box h2 {
-            margin-bottom: 20px;
-        }
-
-        .login-box input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            outline: none;
-        }
-
-        .login-box input:focus {
-            border-color: #00fff2;
-        }
-
-        .login-box button {
-            width: 100%;
-            padding: 10px;
-            background-color: #222;
-            color: #00fff2;
-            border: 1px solid #00fff2;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .login-box button:hover {
-            background-color: #00fff2;
-            color: #222;
-        }
-
-        /* =========================================
-           VIEW 2: FULL-SCREEN WORKSPACE GRID
-           ========================================= */
-        #workspace-view {
-            height: 100vh;
-            width: 100vw;
-            display: grid;
-            /* Top header = 50px, rest of height = auto */
-            grid-template-rows: 50px 1fr; 
-            /* Left sidebar = 220px, main canvas = remaining width */
-            grid-template-columns: 220px 1fr; 
-            grid-template-areas: 
-                "header header"
-                "sidebar main";
-            background-color: #181818;
-        }
-
-        /* Top Bar */
-        header {
-            grid-area: header;
-            background-color: #111;
-            border-bottom: 1px solid #00fff2;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-
-        .brand {
-            color: #00fff2;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        #logout-btn {
-            background: transparent;
-            color: #00fff2;
-            border: 1px solid #00fff2;
-            padding: 5px 15px;
-            cursor: pointer;
-        }
-
-        #logout-btn:hover {
-            background-color: #00fff2;
-            color: #111;
-        }
-
-        /* Left Sidebar */
-        aside {
-            grid-area: sidebar;
-            background-color: #1e1e1e;
-            border-right: 1px solid #333;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .nav-item {
-            padding: 10px;
-            background-color: #2a2a2a;
-            border-left: 3px solid #00fff2;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .nav-item:hover {
-            background-color: #333;
-        }
-
-        /* Main Canvas (Fills all remaining space) */
-        main {
-            grid-area: main;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            overflow-y: auto; /* Allows scrolling ONLY inside the work area if needed */
-        }
-
-        .workspace-card {
-            background-color: #222;
-            border: 1px solid #333;
-            padding: 20px;
-            flex: 1; /* Stretches to fill available height */
-        }
-
-        .workspace-card p {
+        p {
             margin-bottom: 10px;
-            line-height: 1.5;
-            color: #ddd;
         }
     </style>
 </head>
 <body>
-
-    <!-- VIEW 1: LOGIN SCREEN -->
-    <section id="login-view">
-        <div class="login-box">
-            <h2>Workspace 1.0</h2>
-            <form id="login-form">
-                <input type="text" id="username" placeholder="Username" required>
-                <input type="password" id="password" placeholder="Password" required>
-                <button type="submit">Enter</button>
-            </form>
-            <p id="error-msg" style="color: red; margin-top: 10px; font-size: 0.85rem;"></p>
+    <main>
+        <div>
+            <p>my first words</p>
+            <p>let's start with something simple for starters!</p>
+            <p>i will tell you my goals for this website!</p>
+            <p>then we will see where this will get me to.</p>
+            <p>made some changes, cross checking for faulty ones.</p>
+            <p>so far i am not liking the sync speed it slows down my efficiecy.</p>
+            <p>make a suggestion once the opprotunity comes</p>
         </div>
-    </section>
-
-    <!-- VIEW 2: FULL-VIEWPORT WORKSPACE -->
-    <section id="workspace-view" class="hidden">
-        <header>
-            <span class="brand">WORKSPACE 1.0</span>
-            <button id="logout-btn">Logout</button>
-        </header>
-
-        <aside>
-            <div class="nav-item">Notes & Goals</div>
-            <div class="nav-item">Tasks</div>
-            <div class="nav-item">Quick Links</div>
-        </aside>
-
-        <main>
-            <div class="workspace-card">
-                <p>my first words</p>
-                <p>let's start with something simple for starters!</p>
-                <p>i will tell you my goals for this website!</p>
-                <p>then we will see where this will get me to.</p>
-                <p>made some changes, cross checking for faulty ones.</p>
-                <p>so far i am not liking the sync speed it slows down my efficiency.</p>
-                <p>make a suggestion once the opportunity comes</p>
-            </div>
-        </main>
-    </section>
-
-    <script>
-        const loginView = document.getElementById('login-view');
-        const workspaceView = document.getElementById('workspace-view');
-        const loginForm = document.getElementById('login-form');
-        const logoutBtn = document.getElementById('logout-btn');
-        const errorMsg = document.getElementById('error-msg');
-
-        loginForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-
-            const user = document.getElementById('username').value;
-            const pass = document.getElementById('password').value;
-
-            if (user === "admin" && pass === "1234") {
-                errorMsg.textContent = "";
-                loginView.classList.add('hidden');
-                workspaceView.classList.remove('hidden');
-            } else {
-                errorMsg.textContent = "Invalid credentials (try admin / 1234)";
-            }
-        });
-
-        logoutBtn.addEventListener('click', function() {
-            workspaceView.classList.add('hidden');
-            loginView.classList.remove('hidden');
-            loginForm.reset();
-        });
-    </script>
-
+    </main>
 </body>
 </html>
