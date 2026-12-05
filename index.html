@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workspace 1.0</title>
+    <title>Workspace Browser 1.0</title>
     <style>
         * {
             box-sizing: border-box;
@@ -16,7 +16,7 @@
             height: 100vh;
             width: 100vw;
             overflow: hidden;
-            background-color: #222;
+            background-color: #181818;
             color: #fff;
         }
 
@@ -33,6 +33,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            background-color: #222;
         }
 
         .login-box {
@@ -78,77 +79,230 @@
         }
 
         /* =========================================
-           VIEW 2: FULL-SCREEN NOTES & GOALS
+           VIEW 2: BROWSER-STYLE WORKSPACE
            ========================================= */
         #workspace-view {
             height: 100vh;
             width: 100vw;
             display: flex;
             flex-direction: column;
-            background-color: #181818;
+            background-color: #141414;
         }
 
-        header {
-            height: 50px;
-            background-color: #111;
-            border-bottom: 1px solid #00fff2;
+        /* Top Browser Address / Status Bar */
+        .browser-top {
+            height: 44px;
+            background-color: #0e0e0e;
+            border-bottom: 1px solid #2a2a2a;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-
-        .brand {
-            color: #00fff2;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
+            padding: 0 16px;
             gap: 15px;
         }
 
-        #save-status {
-            font-size: 0.8rem;
-            color: #888;
+        .address-bar {
+            flex: 1;
+            max-width: 600px;
+            background-color: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.85rem;
+            color: #39ff14;
+            font-family: monospace;
         }
 
         #logout-btn {
             background: transparent;
-            color: #00fff2;
-            border: 1px solid #00fff2;
-            padding: 5px 15px;
+            color: #aaa;
+            border: 1px solid #444;
+            padding: 4px 12px;
+            border-radius: 4px;
             cursor: pointer;
+            font-size: 0.8rem;
         }
 
         #logout-btn:hover {
-            background-color: #00fff2;
-            color: #111;
+            border-color: #39ff14;
+            color: #39ff14;
         }
 
+        /* Main Viewport Area */
         main {
             flex: 1;
-            padding: 25px;
+            position: relative;
+            overflow: hidden;
             display: flex;
+            flex-direction: column;
+        }
+
+        .tab-page {
+            height: 100%;
+            width: 100%;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        /* =========================================
+           TAB 1: BROWSER HOME PAGE & SCRAPER SEARCH
+           ========================================= */
+        #home-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #39ff14;
+            text-shadow: 0 0 12px rgba(57, 255, 20, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 580px;
+            position: relative;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 14px 22px;
+            border-radius: 30px;
+            background-color: #1f1f1f;
+            border: 1px solid #39ff14;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.15);
+            transition: box-shadow 0.3s ease;
+        }
+
+        #search-input:focus {
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.45);
+        }
+
+        #search-results {
+            width: 100%;
+            max-width: 580px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 45vh;
+            overflow-y: auto;
+        }
+
+        .result-card {
+            background-color: #1e1e1e;
+            border-left: 3px solid #39ff14;
+            padding: 12px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .result-card:hover {
+            background-color: #282828;
+        }
+
+        .result-source {
+            font-size: 0.75rem;
+            color: #39ff14;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .result-snippet {
+            font-size: 0.92rem;
+            color: #ddd;
+        }
+
+        mark {
+            background-color: #39ff14;
+            color: #000;
+            padding: 0 3px;
+            border-radius: 2px;
+        }
+
+        /* =========================================
+           TAB 2: EDITABLE NOTES & GOALS
+           ========================================= */
+        #notes-page {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notes-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #39ff14;
+            font-size: 0.9rem;
         }
 
         #notes-area {
+            flex: 1;
             width: 100%;
-            height: 100%;
-            background-color: #222;
+            background-color: #1c1c1c;
             border: 1px solid #333;
             color: #eee;
-            padding: 25px;
+            padding: 20px;
             font-size: 1rem;
             line-height: 1.6;
             resize: none;
             outline: none;
+            border-radius: 6px;
         }
 
         #notes-area:focus {
-            border-color: #00fff2;
+            border-color: #39ff14;
+        }
+
+        /* =========================================
+           PERMANENT BOTTOM TAB BAR ON GREEN BORDER
+           ========================================= */
+        .bottom-dock {
+            height: 46px;
+            background-color: #0d0d0d;
+            border-top: 2px solid #39ff14;
+            box-shadow: 0 -4px 15px rgba(57, 255, 20, 0.25);
+            display: flex;
+            align-items: flex-start;
+            padding: 0 20px;
+            gap: 6px;
+        }
+
+        .browser-tab {
+            padding: 9px 22px;
+            background-color: #181818;
+            color: #999;
+            border: 1px solid #2c2c2c;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            position: relative;
+            top: -2px;
+        }
+
+        .browser-tab:hover {
+            color: #fff;
+            background-color: #222;
+        }
+
+        .browser-tab.active {
+            background-color: #141414;
+            color: #39ff14;
+            border-color: #39ff14;
+            border-top: 2px solid #141414;
+            box-shadow: 0 4px 12px rgba(57, 255, 20, 0.2);
         }
     </style>
 </head>
@@ -167,51 +321,54 @@
         </div>
     </section>
 
-    <!-- VIEW 2: FULL-SCREEN EDITABLE NOTES & GOALS -->
+    <!-- VIEW 2: BROWSER WORKSPACE -->
     <section id="workspace-view" class="hidden">
-        <header>
-            <span class="brand">NOTES & GOALS</span>
-            <div class="header-right">
-                <span id="save-status">Saved</span>
-                <button id="logout-btn">Logout</button>
-            </div>
-        </header>
+        <!-- Top Address Bar -->
+        <div class="browser-top">
+            <div class="address-bar" id="url-display">workspace://home</div>
+            <button id="logout-btn">Logout</button>
+        </div>
 
-        <main>
-            <textarea id="notes-area" placeholder="Write your notes and goals here..."></textarea>
+        <!-- Main Browser Pages -->
+        <main id="browser-content">
+            <!-- PAGE 1: HOME WITH LIVE HTML SCRAPER SEARCH -->
+            <div id="home-page" class="tab-page">
+                <div class="home-logo">WORKSPACE // SEARCH</div>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search everything inside this workspace..." autocomplete="off">
+                </div>
+                <div id="search-results"></div>
+            </div>
+
+            <!-- PAGE 2: EDITABLE NOTES & GOALS -->
+            <div id="notes-page" class="tab-page hidden">
+                <div class="notes-header">
+                    <span>EDITABLE NOTES & GOALS</span>
+                    <span id="save-status">Auto-saved</span>
+                </div>
+                <textarea id="notes-area" placeholder="Write your notes and goals here..."></textarea>
+            </div>
         </main>
+
+        <!-- PERMANENT BOTTOM TABS SITTING ON GREEN BORDER -->
+        <nav class="bottom-dock">
+            <div class="browser-tab active" data-target="home-page" data-url="workspace://home">Home</div>
+            <div class="browser-tab" data-target="notes-page" data-url="workspace://notes">Notes &amp; Goals</div>
+        </nav>
     </section>
 
     <script>
+        // =========================================
+        // 1. LOGIN & LOGOUT
+        // =========================================
         const loginView = document.getElementById('login-view');
         const workspaceView = document.getElementById('workspace-view');
         const loginForm = document.getElementById('login-form');
         const logoutBtn = document.getElementById('logout-btn');
         const errorMsg = document.getElementById('error-msg');
-        const notesArea = document.getElementById('notes-area');
-        const saveStatus = document.getElementById('save-status');
 
-        // Default text for first-time visit
-        const defaultNotes = `my first words
-let's start with something simple for starters!
-i will tell you my goals for this website!
-then we will see where this will get me to.
-made some changes, cross checking for faulty ones.
-so far i am not liking the sync speed it slows down my efficiency.
-make a suggestion once the opportunity comes`;
-
-        // Load saved notes or fallback to your starter text
-        notesArea.value = localStorage.getItem('ws_notes') || defaultNotes;
-
-        // Auto-save on every keystroke
-        notesArea.addEventListener('input', function() {
-            localStorage.setItem('ws_notes', notesArea.value);
-            saveStatus.textContent = 'Saved';
-        });
-
-        // Login
-        loginForm.addEventListener('submit', function(event) {
-            event.preventDefault();
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
             const user = document.getElementById('username').value;
             const pass = document.getElementById('password').value;
 
@@ -224,13 +381,162 @@ make a suggestion once the opportunity comes`;
             }
         });
 
-        // Logout
         logoutBtn.addEventListener('click', function() {
             workspaceView.classList.add('hidden');
             loginView.classList.remove('hidden');
             loginForm.reset();
+            errorMsg.textContent = "";
+        });
+
+        // =========================================
+        // 2. BOTTOM BROWSER TAB SWITCHING
+        // =========================================
+        const tabs = document.querySelectorAll('.browser-tab');
+        const pages = document.querySelectorAll('.tab-page');
+        const urlDisplay = document.getElementById('url-display');
+
+        function switchTab(targetId) {
+            tabs.forEach(t => {
+                if (t.getAttribute('data-target') === targetId) {
+                    t.classList.add('active');
+                    urlDisplay.textContent = t.getAttribute('data-url');
+                } else {
+                    t.classList.remove('active');
+                }
+            });
+
+            pages.forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                switchTab(this.getAttribute('data-target'));
+            });
+        });
+
+        // =========================================
+        // 3. AUTO-SAVING NOTES & GOALS
+        // =========================================
+        const notesArea = document.getElementById('notes-area');
+        const saveStatus = document.getElementById('save-status');
+
+        // Default notes (fixed string - was broken before)
+        const defaultNotes = `my first words let's start with something simple for starters! i will tell you my goals for this website! then we will see where this will get me to. made some changes, cross checking for faulty ones. so far i am not liking the sync speed it slows down my efficiency. make a suggestion once the opportunity comes`;
+
+        notesArea.value = localStorage.getItem('ws_notes') || defaultNotes;
+
+        notesArea.addEventListener('input', function() {
+            localStorage.setItem('ws_notes', notesArea.value);
+            saveStatus.textContent = 'Saved just now';
+            // Reset status after a moment
+            clearTimeout(window._saveTimer);
+            window._saveTimer = setTimeout(() => {
+                saveStatus.textContent = 'Auto-saved';
+            }, 2000);
+        });
+
+        // =========================================
+        // 4. LIVE HTML CONTENT SCRAPER SEARCH
+        // =========================================
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim().toLowerCase();
+            searchResults.innerHTML = '';
+
+            if (!query) return;
+
+            const matches = [];
+
+            // 1. Scrape lines inside Editable Notes & Goals
+            const noteLines = notesArea.value.split('\n');
+            noteLines.forEach((line, idx) => {
+                if (line.toLowerCase().includes(query)) {
+                    matches.push({
+                        source: `Notes & Goals (Line ${idx + 1})`,
+                        text: line,
+                        targetTab: 'notes-page'
+                    });
+                }
+            });
+
+            // 2. Scrape all visible text elements inside #browser-content (excluding search box itself)
+            const allElements = document.querySelectorAll(
+                '#browser-content h1, #browser-content h2, #browser-content h3, ' +
+                '#browser-content p, #browser-content span, #browser-content li, ' +
+                '#browser-content .home-logo, #browser-content .notes-header'
+            );
+
+            allElements.forEach(el => {
+                if (el.closest('#search-results')) return;
+                if (el.id === 'save-status') return; // skip dynamic status
+                const text = el.textContent.trim();
+                if (text && text.toLowerCase().includes(query)) {
+                    const parentPage = el.closest('.tab-page');
+                    matches.push({
+                        source: parentPage ? parentPage.id.replace('-', ' ') : 'Workspace HTML',
+                        text: text,
+                        targetTab: parentPage ? parentPage.id : 'home-page'
+                    });
+                }
+            });
+
+            // Render matches
+            if (matches.length === 0) {
+                searchResults.innerHTML = `<div class="result-card"><div class="result-snippet" style="color:#888;">No matches found for "${escapeHtml(this.value)}"</div></div>`;
+                return;
+            }
+
+            matches.forEach(match => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+
+                // Escape text for HTML then highlight
+                const safeText = escapeHtml(match.text);
+                const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+                const highlighted = safeText.replace(regex, '<mark>$1</mark>');
+
+                card.innerHTML = `
+                    <div class="result-source">${escapeHtml(match.source)}</div>
+                    <div class="result-snippet">${highlighted}</div>
+                `;
+
+                card.addEventListener('click', () => switchTab(match.targetTab));
+                searchResults.appendChild(card);
+            });
+        });
+
+        // Helper: escape HTML special chars
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Helper: escape regex special chars
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // Ensure home tab is active on load (though markup already has active)
+        // Also keep home page visible on initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            // If workspace is visible (e.g. after refresh with session?), set home active
+            switchTab('home-page');
+        });
+
+        // Prevent form submission on enter in search (not needed, but safe)
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') e.preventDefault();
         });
     </script>
-
 </body>
 </html>
