@@ -5,6 +5,7 @@
   overflow: hidden;
 }
 body {
+    padding:0 2%;
     height:100vh;
     display: flex;
     justify-content: center;
