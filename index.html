@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,12 +16,10 @@
             height: 100vh;
             width: 100vw;
             overflow: hidden;
-            /* Locks the entire screen from scrolling */
             background-color: #222;
             color: #fff;
         }
 
-        /* Utility class to hide inactive views */
         .hidden {
             display: none !important;
         }
@@ -81,25 +78,18 @@
         }
 
         /* =========================================
-           VIEW 2: FULL-SCREEN WORKSPACE GRID
+           VIEW 2: FULL-SCREEN NOTES & GOALS
            ========================================= */
         #workspace-view {
             height: 100vh;
             width: 100vw;
-            display: grid;
-            /* Top header = 50px, rest of height = auto */
-            grid-template-rows: 50px 1fr;
-            /* Left sidebar = 220px, main canvas = remaining width */
-            grid-template-columns: 220px 1fr;
-            grid-template-areas:
-                "header header"
-                "sidebar main";
+            display: flex;
+            flex-direction: column;
             background-color: #181818;
         }
 
-        /* Top Bar */
         header {
-            grid-area: header;
+            height: 50px;
             background-color: #111;
             border-bottom: 1px solid #00fff2;
             display: flex;
@@ -112,6 +102,17 @@
             color: #00fff2;
             font-weight: bold;
             letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #save-status {
+            font-size: 0.8rem;
+            color: #888;
         }
 
         #logout-btn {
@@ -127,64 +128,30 @@
             color: #111;
         }
 
-        /* Left Sidebar */
-        aside {
-            grid-area: sidebar;
-            background-color: #1e1e1e;
-            border-right: 1px solid #333;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .nav-item {
-            padding: 10px;
-            background-color: #2a2a2a;
-            border-left: 3px solid #9ea7a6;
-            cursor: pointer;
-            font-size: 0.9rem;
-            /* Put transition on the base class so it animates smoothly on both hover-in and hover-out */
-            transition: all 0.2s ease;
-        }
-
-        .nav-item:hover {
-            /* Change the border color (and optionally width/background) so there is an actual difference */
-            border-left: 8px solid #00fff2;
-            background-color: #333;
-        }
-
-        .nav-item:hover {
-            background-color: #333;
-        }
-
-        /* Main Canvas (Fills all remaining space) */
         main {
-            grid-area: main;
+            flex: 1;
             padding: 25px;
             display: flex;
-            flex-direction: column;
-            gap: 15px;
-            overflow-y: auto;
-            /* Allows scrolling ONLY inside the work area if needed */
         }
 
-        .workspace-card {
+        #notes-area {
+            width: 100%;
+            height: 100%;
             background-color: #222;
             border: 1px solid #333;
-            padding: 20px;
-            flex: 1;
-            /* Stretches to fill available height */
+            color: #eee;
+            padding: 25px;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
         }
 
-        .workspace-card p {
-            margin-bottom: 10px;
-            line-height: 1.5;
-            color: #ddd;
+        #notes-area:focus {
+            border-color: #00fff2;
         }
     </style>
 </head>
-
 <body>
 
     <!-- VIEW 1: LOGIN SCREEN -->
@@ -200,29 +167,18 @@
         </div>
     </section>
 
-    <!-- VIEW 2: FULL-VIEWPORT WORKSPACE -->
+    <!-- VIEW 2: FULL-SCREEN EDITABLE NOTES & GOALS -->
     <section id="workspace-view" class="hidden">
         <header>
-            <span class="brand">WORKSPACE 1.0</span>
-            <button id="logout-btn">Logout</button>
+            <span class="brand">NOTES & GOALS</span>
+            <div class="header-right">
+                <span id="save-status">Saved</span>
+                <button id="logout-btn">Logout</button>
+            </div>
         </header>
 
-        <aside>
-            <div class="nav-item">Notes & Goals</div>
-            <div class="nav-item">Tasks</div>
-            <div class="nav-item">Quick Links</div>
-        </aside>
-
         <main>
-            <div class="workspace-card">
-                <p>my first words</p>
-                <p>let's start with something simple for starters!</p>
-                <p>i will tell you my goals for this website!</p>
-                <p>then we will see where this will get me to.</p>
-                <p>made some changes, cross checking for faulty ones.</p>
-                <p>so far i am not liking the sync speed it slows down my efficiency.</p>
-                <p>make a suggestion once the opportunity comes</p>
-            </div>
+            <textarea id="notes-area" placeholder="Write your notes and goals here..."></textarea>
         </main>
     </section>
 
@@ -232,10 +188,30 @@
         const loginForm = document.getElementById('login-form');
         const logoutBtn = document.getElementById('logout-btn');
         const errorMsg = document.getElementById('error-msg');
+        const notesArea = document.getElementById('notes-area');
+        const saveStatus = document.getElementById('save-status');
 
-        loginForm.addEventListener('submit', function (event) {
+        // Default text for first-time visit
+        const defaultNotes = `my first words
+let's start with something simple for starters!
+i will tell you my goals for this website!
+then we will see where this will get me to.
+made some changes, cross checking for faulty ones.
+so far i am not liking the sync speed it slows down my efficiency.
+make a suggestion once the opportunity comes`;
+
+        // Load saved notes or fallback to your starter text
+        notesArea.value = localStorage.getItem('ws_notes') || defaultNotes;
+
+        // Auto-save on every keystroke
+        notesArea.addEventListener('input', function() {
+            localStorage.setItem('ws_notes', notesArea.value);
+            saveStatus.textContent = 'Saved';
+        });
+
+        // Login
+        loginForm.addEventListener('submit', function(event) {
             event.preventDefault();
-
             const user = document.getElementById('username').value;
             const pass = document.getElementById('password').value;
 
@@ -248,7 +224,8 @@
             }
         });
 
-        logoutBtn.addEventListener('click', function () {
+        // Logout
+        logoutBtn.addEventListener('click', function() {
             workspaceView.classList.add('hidden');
             loginView.classList.remove('hidden');
             loginForm.reset();
@@ -256,5 +233,4 @@
     </script>
 
 </body>
-
 </html>
