@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +16,8 @@
         body {
             height: 100vh;
             width: 100vw;
-            overflow: hidden; /* Locks the entire screen from scrolling */
+            overflow: hidden;
+            /* Locks the entire screen from scrolling */
             background-color: #222;
             color: #fff;
         }
@@ -86,10 +88,10 @@
             width: 100vw;
             display: grid;
             /* Top header = 50px, rest of height = auto */
-            grid-template-rows: 50px 1fr; 
+            grid-template-rows: 50px 1fr;
             /* Left sidebar = 220px, main canvas = remaining width */
-            grid-template-columns: 220px 1fr; 
-            grid-template-areas: 
+            grid-template-columns: 220px 1fr;
+            grid-template-areas:
                 "header header"
                 "sidebar main";
             background-color: #181818;
@@ -139,9 +141,17 @@
         .nav-item {
             padding: 10px;
             background-color: #2a2a2a;
-            border-left: 3px solid #00fff2;
+            border-left: 3px solid #9ea7a6;
             cursor: pointer;
             font-size: 0.9rem;
+            /* Put transition on the base class so it animates smoothly on both hover-in and hover-out */
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            /* Change the border color (and optionally width/background) so there is an actual difference */
+            border-left: 8px solid #00fff2;
+            background-color: #333;
         }
 
         .nav-item:hover {
@@ -155,14 +165,16 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
-            overflow-y: auto; /* Allows scrolling ONLY inside the work area if needed */
+            overflow-y: auto;
+            /* Allows scrolling ONLY inside the work area if needed */
         }
 
         .workspace-card {
             background-color: #222;
             border: 1px solid #333;
             padding: 20px;
-            flex: 1; /* Stretches to fill available height */
+            flex: 1;
+            /* Stretches to fill available height */
         }
 
         .workspace-card p {
@@ -172,6 +184,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- VIEW 1: LOGIN SCREEN -->
@@ -220,7 +233,7 @@
         const logoutBtn = document.getElementById('logout-btn');
         const errorMsg = document.getElementById('error-msg');
 
-        loginForm.addEventListener('submit', function(event) {
+        loginForm.addEventListener('submit', function (event) {
             event.preventDefault();
 
             const user = document.getElementById('username').value;
@@ -235,7 +248,7 @@
             }
         });
 
-        logoutBtn.addEventListener('click', function() {
+        logoutBtn.addEventListener('click', function () {
             workspaceView.classList.add('hidden');
             loginView.classList.remove('hidden');
             loginForm.reset();
@@ -243,4 +256,5 @@
     </script>
 
 </body>
+
 </html>
