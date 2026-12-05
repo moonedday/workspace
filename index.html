@@ -9,42 +9,137 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: sans-serif;
         }
 
         body {
-            padding: 0 2%;
-            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: grey;
+            background-color: #222;
         }
 
-        div {
+        /* Shared glowing box styling */
+        .glow-box {
             border: 1px solid #00fff2;
             text-align: center;
             padding: 40px;
             background-color: #fff;
-            /* Centered glow instead of pushed off to the bottom-right */
-            box-shadow: 0 0 40px 10px #0ff; 
+            box-shadow: 0 0 40px 15px #0ff;
+            width: 90%;
+            max-width: 450px;
         }
 
-        p {
-            margin-bottom: 10px;
+        /* Login form elements */
+        h2 {
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00fff2;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #222;
+            color: #00fff2;
+            border: 1px solid #00fff2;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #00fff2;
+            color: #222;
+        }
+
+        /* Utility class to hide inactive views */
+        .hidden {
+            display: none;
+        }
+
+        /* Workspace text styling */
+        #workspace-view p {
+            margin-bottom: 12px;
+            color: #222;
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            width: auto;
+            padding: 8px 20px;
         }
     </style>
 </head>
 <body>
-    <main>
-        <div>
-            <p>my first words</p>
-            <p>let's start with something simple for starters!</p>
-            <p>i will tell you my goals for this website!</p>
-            <p>then we will see where this will get me to.</p>
-            <p>made some changes, cross checking for faulty ones.</p>
-            <p>so far i am not liking the sync speed it slows down my efficiecy.</p>
-            <p>make a suggestion once the opprotunity comes</p>
-        </div>
+
+    <!-- VIEW 1: LOGIN SCREEN -->
+    <div id="login-view" class="glow-box">
+        <h2>Login to Workspace</h2>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Enter</button>
+        </form>
+        <p id="error-msg" style="color: red; margin-top: 10px; font-size: 0.9rem;"></p>
+    </div>
+
+    <!-- VIEW 2: REAL WORKSPACE (Hidden by default) -->
+    <main id="workspace-view" class="glow-box hidden">
+        <p>my first words</p>
+        <p>let's start with something simple for starters!</p>
+        <p>i will tell you my goals for this website!</p>
+        <p>then we will see where this will get me to.</p>
+        <p>made some changes, cross checking for faulty ones.</p>
+        <p>so far i am not liking the sync speed it slows down my efficiency.</p>
+        <p>make a suggestion once the opportunity comes</p>
+        
+        <button id="logout-btn" class="logout-btn">Logout</button>
     </main>
+
+    <script>
+        const loginView = document.getElementById('login-view');
+        const workspaceView = document.getElementById('workspace-view');
+        const loginForm = document.getElementById('login-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const errorMsg = document.getElementById('error-msg');
+
+        // Handle Login
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stops the page from refreshing
+
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            // Simple front-end check (change these to whatever you want)
+            if (user === "admin" && pass === "1234") {
+                errorMsg.textContent = "";
+                loginView.classList.add('hidden');       // Hide login
+                workspaceView.classList.remove('hidden'); // Show workspace
+            } else {
+                errorMsg.textContent = "Invalid credentials (try admin / 1234)";
+            }
+        });
+
+        // Handle Logout
+        logoutBtn.addEventListener('click', function() {
+            workspaceView.classList.add('hidden');
+            loginView.classList.remove('hidden');
+            loginForm.reset();
+        });
+    </script>
+
 </body>
 </html>
