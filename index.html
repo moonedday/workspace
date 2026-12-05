@@ -16,7 +16,7 @@
             height: 100vh;
             width: 100vw;
             overflow: hidden;
-            background-color: #181818;
+            background-color: #141414;
             color: #fff;
         }
 
@@ -25,61 +25,7 @@
         }
 
         /* =========================================
-           VIEW 1: CENTERED GLOWING LOGIN BOX
-           ========================================= */
-        #login-view {
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #222;
-        }
-
-        .login-box {
-            border: 1px solid #00fff2;
-            text-align: center;
-            padding: 40px;
-            background-color: #fff;
-            color: #222;
-            box-shadow: 0 0 40px 15px #0ff;
-            width: 90%;
-            max-width: 400px;
-        }
-
-        .login-box h2 {
-            margin-bottom: 20px;
-        }
-
-        .login-box input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            outline: none;
-        }
-
-        .login-box input:focus {
-            border-color: #00fff2;
-        }
-
-        .login-box button {
-            width: 100%;
-            padding: 10px;
-            background-color: #222;
-            color: #00fff2;
-            border: 1px solid #00fff2;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .login-box button:hover {
-            background-color: #00fff2;
-            color: #222;
-        }
-
-        /* =========================================
-           VIEW 2: BROWSER-STYLE WORKSPACE
+           BROWSER-STYLE WORKSPACE
            ========================================= */
         #workspace-view {
             height: 100vh;
@@ -111,21 +57,6 @@
             font-size: 0.85rem;
             color: #39ff14;
             font-family: monospace;
-        }
-
-        #logout-btn {
-            background: transparent;
-            color: #aaa;
-            border: 1px solid #444;
-            padding: 4px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        #logout-btn:hover {
-            border-color: #39ff14;
-            color: #39ff14;
         }
 
         /* Main Viewport Area */
@@ -308,25 +239,11 @@
 </head>
 <body>
 
-    <!-- VIEW 1: LOGIN SCREEN -->
-    <section id="login-view">
-        <div class="login-box">
-            <h2>Workspace 1.0</h2>
-            <form id="login-form">
-                <input type="text" id="username" placeholder="Username" required>
-                <input type="password" id="password" placeholder="Password" required>
-                <button type="submit">Enter</button>
-            </form>
-            <p id="error-msg" style="color: red; margin-top: 10px; font-size: 0.85rem;"></p>
-        </div>
-    </section>
-
-    <!-- VIEW 2: BROWSER WORKSPACE -->
-    <section id="workspace-view" class="hidden">
+    <!-- BROWSER WORKSPACE -->
+    <section id="workspace-view">
         <!-- Top Address Bar -->
         <div class="browser-top">
             <div class="address-bar" id="url-display">workspace://home</div>
-            <button id="logout-btn">Logout</button>
         </div>
 
         <!-- Main Browser Pages -->
@@ -359,37 +276,7 @@
 
     <script>
         // =========================================
-        // 1. LOGIN & LOGOUT
-        // =========================================
-        const loginView = document.getElementById('login-view');
-        const workspaceView = document.getElementById('workspace-view');
-        const loginForm = document.getElementById('login-form');
-        const logoutBtn = document.getElementById('logout-btn');
-        const errorMsg = document.getElementById('error-msg');
-
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const user = document.getElementById('username').value;
-            const pass = document.getElementById('password').value;
-
-            if (user === "admin" && pass === "1234") {
-                errorMsg.textContent = "";
-                loginView.classList.add('hidden');
-                workspaceView.classList.remove('hidden');
-            } else {
-                errorMsg.textContent = "Invalid credentials (try admin / 1234)";
-            }
-        });
-
-        logoutBtn.addEventListener('click', function() {
-            workspaceView.classList.add('hidden');
-            loginView.classList.remove('hidden');
-            loginForm.reset();
-            errorMsg.textContent = "";
-        });
-
-        // =========================================
-        // 2. BOTTOM BROWSER TAB SWITCHING
+        // 1. BOTTOM BROWSER TAB SWITCHING
         // =========================================
         const tabs = document.querySelectorAll('.browser-tab');
         const pages = document.querySelectorAll('.tab-page');
@@ -419,12 +306,11 @@
         });
 
         // =========================================
-        // 3. AUTO-SAVING NOTES & GOALS
+        // 2. AUTO-SAVING NOTES & GOALS
         // =========================================
         const notesArea = document.getElementById('notes-area');
         const saveStatus = document.getElementById('save-status');
 
-        // Default notes (fixed string - was broken before)
         const defaultNotes = `my first words let's start with something simple for starters! i will tell you my goals for this website! then we will see where this will get me to. made some changes, cross checking for faulty ones. so far i am not liking the sync speed it slows down my efficiency. make a suggestion once the opportunity comes`;
 
         notesArea.value = localStorage.getItem('ws_notes') || defaultNotes;
@@ -432,7 +318,6 @@
         notesArea.addEventListener('input', function() {
             localStorage.setItem('ws_notes', notesArea.value);
             saveStatus.textContent = 'Saved just now';
-            // Reset status after a moment
             clearTimeout(window._saveTimer);
             window._saveTimer = setTimeout(() => {
                 saveStatus.textContent = 'Auto-saved';
@@ -440,7 +325,7 @@
         });
 
         // =========================================
-        // 4. LIVE HTML CONTENT SCRAPER SEARCH
+        // 3. LIVE HTML CONTENT SCRAPER SEARCH
         // =========================================
         const searchInput = document.getElementById('search-input');
         const searchResults = document.getElementById('search-results');
@@ -465,7 +350,7 @@
                 }
             });
 
-            // 2. Scrape all visible text elements inside #browser-content (excluding search box itself)
+            // 2. Scrape all visible text elements inside #browser-content
             const allElements = document.querySelectorAll(
                 '#browser-content h1, #browser-content h2, #browser-content h3, ' +
                 '#browser-content p, #browser-content span, #browser-content li, ' +
@@ -474,7 +359,7 @@
 
             allElements.forEach(el => {
                 if (el.closest('#search-results')) return;
-                if (el.id === 'save-status') return; // skip dynamic status
+                if (el.id === 'save-status') return;
                 const text = el.textContent.trim();
                 if (text && text.toLowerCase().includes(query)) {
                     const parentPage = el.closest('.tab-page');
@@ -496,7 +381,6 @@
                 const card = document.createElement('div');
                 card.className = 'result-card';
 
-                // Escape text for HTML then highlight
                 const safeText = escapeHtml(match.text);
                 const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
                 const highlighted = safeText.replace(regex, '<mark>$1</mark>');
@@ -526,16 +410,14 @@
             return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         }
 
-        // Ensure home tab is active on load (though markup already has active)
-        // Also keep home page visible on initial load
-        document.addEventListener('DOMContentLoaded', () => {
-            // If workspace is visible (e.g. after refresh with session?), set home active
-            switchTab('home-page');
-        });
-
-        // Prevent form submission on enter in search (not needed, but safe)
+        // Prevent form submission on enter in search
         searchInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') e.preventDefault();
+        });
+
+        // Ensure home tab is active on load
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('home-page');
         });
     </script>
 </body>
